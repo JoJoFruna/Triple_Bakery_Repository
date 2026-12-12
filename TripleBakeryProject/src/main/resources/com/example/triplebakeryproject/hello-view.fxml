@@ -1,16 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.triplebakeryproject.HelloController">
-  <padding>
-    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-  </padding>
+<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+  <children>
+    <Label alignment="CENTER" layoutX="25.0" layoutY="25.0" prefHeight="30.0" prefWidth="850.0"
+           text="Triple Bakery - Gestión de Pedidos">
+      <font>
+        <Font name="System Bold" size="24.0"/>
+      </font>
+    </Label>
 
-  <Label fx:id="welcomeText"/>
-  <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <Label layoutX="25.0" layoutY="84.0" prefHeight="17.0" prefWidth="140.0" text="Filtrar por tipo o estado"/>
+    <TextField fx:id="txtFiltro" layoutX="170.0" layoutY="80.0"  prefHeight="25.0"
+               prefWidth="335.0" promptText="Ej: Torta, Cupcake, Recibido..."/>
+
+    <TableView fx:id="tabla" layoutX="25.0" layoutY="120.0" prefHeight="380.0" prefWidth="850.0">
+      <columns>
+        <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código"/>
+        <TableColumn fx:id="colTipo" prefWidth="70.0" text="Tipo"/>
+        <TableColumn fx:id="colSabor" prefWidth="85.0" text="Sabor"/>
+        <TableColumn fx:id="colCliente" prefWidth="120.0" text="Cliente"/>
+        <TableColumn fx:id="colFecha" prefWidth="90.0" text="Entrega"/>
+        <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado"/>
+        <TableColumn fx:id="colDetalle" prefWidth="200.0" text="Detalle"/>
+        <TableColumn fx:id="colPrecio" prefWidth="80.0" text="Precio"/>
+      </columns>
+      <columnResizePolicy>
+        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+      </columnResizePolicy>
+    </TableView>
+
+    <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false"  text="Agregar"/>
+    <Button layoutX="100.0" layoutY="520.0" mnemonicParsing="false"  text="Avanzar estado"/>
+    <Button layoutX="215.0" layoutY="520.0" mnemonicParsing="false"  text="Ver etiqueta"/>
+    <Button layoutX="315.0" layoutY="520.0" mnemonicParsing="false" text="Eliminar"/>
+
+    <Label layoutX="560.0" layoutY="524.0" text="Nueva fecha"/>
+    <TextField fx:id="txtNuevaFecha" layoutX="635.0" layoutY="520.0" prefWidth="130.0" promptText="dd-mm-aaaa"/>
+    <Button layoutX="775.0" layoutY="520.0" mnemonicParsing="false" text="Cambiar fecha"/>
+  </children>
+</AnchorPane>

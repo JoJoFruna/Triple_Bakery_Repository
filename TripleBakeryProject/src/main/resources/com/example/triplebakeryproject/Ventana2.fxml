@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="530.0" prefWidth="560.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+    <children>
+
+        <Label layoutX="40.0" layoutY="34.0" prefWidth="160.0" text="Código" />
+        <TextField fx:id="txtCodigo" layoutX="220.0" layoutY="30.0" prefWidth="160.0" promptText="PED-0001" />
+
+        <Label layoutX="40.0" layoutY="74.0" prefWidth="160.0" text="Tipo" />
+        <ComboBox fx:id="cmbTipo" layoutX="220.0" layoutY="70.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="114.0" prefWidth="160.0" text="Sabor del bizcocho" />
+        <ComboBox fx:id="cmbSabor" layoutX="220.0" layoutY="110.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="154.0" prefWidth="160.0" text="Fecha de entrega" />
+        <TextField fx:id="txtFechaEntrega" layoutX="220.0" layoutY="150.0" prefWidth="160.0" promptText="dd-mm-aaaa" />
+
+        <Label fx:id="lblCantidad" layoutX="40.0" layoutY="194.0" prefWidth="160.0" text="Cantidad" />
+        <TextField fx:id="txtCantidad" layoutX="220.0" layoutY="190.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="234.0" prefWidth="160.0" text="Relleno (Torta)" />
+        <ComboBox fx:id="cmbRelleno" layoutX="220.0" layoutY="230.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="274.0" prefWidth="160.0" text="Cobertura (Cupcake)" />
+        <ComboBox fx:id="cmbCobertura" layoutX="220.0" layoutY="270.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="315.0" text="Datos del cliente">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+
+        <Label layoutX="40.0" layoutY="354.0" prefWidth="160.0" text="RUT" />
+        <TextField fx:id="txtRutCliente" layoutX="220.0" layoutY="350.0" prefWidth="160.0" promptText="12345678-K" />
+        <Button layoutX="395.0" layoutY="350.0" mnemonicParsing="false" text="Buscar" />
+
+        <Label layoutX="40.0" layoutY="394.0" prefWidth="160.0" text="Nombre completo" />
+        <TextField fx:id="txtNombreCliente" layoutX="220.0" layoutY="390.0" prefWidth="160.0" />
+
+        <Label layoutX="40.0" layoutY="434.0" prefWidth="160.0" text="Teléfono" />
+        <TextField fx:id="txtTelefono" layoutX="220.0" layoutY="430.0" prefWidth="160.0" promptText="912345678" />
+
+        <Button layoutX="300.0" layoutY="480.0" mnemonicParsing="false" text="Agregar" />
+        <Button layoutX="380.0" layoutY="480.0" mnemonicParsing="false" text="Cancelar" />
+    </children>
+</AnchorPane>
