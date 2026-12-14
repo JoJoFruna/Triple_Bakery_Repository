@@ -9,7 +9,7 @@ public class Datasource {
 
     public Datasource() {
         try {
-            String url = "";
+            String url = "jdbc:mysql://localhost:3306/triple_bakery";
             String user = "root";
             String password = "";
             connection = DriverManager.getConnection(url, user, password);
