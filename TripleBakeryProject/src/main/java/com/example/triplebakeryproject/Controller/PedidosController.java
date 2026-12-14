@@ -1,0 +1,197 @@
+package com.example.triplebakeryproject.Controller;
+
+import com.example.triplebakeryproject.Modelo.Cupcake;
+import com.example.triplebakeryproject.Modelo.Pedido;
+import com.example.triplebakeryproject.Modelo.Torta;
+import com.example.triplebakeryproject.Service.PedidoService;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.sql.SQLException;
+
+public class PedidosController {
+
+    private final PedidoService pedidoService = new PedidoService();
+
+
+    @FXML
+    private TableColumn<Pedido, String> colCodigo;
+    @FXML
+    private TableColumn<Pedido, String> colTipo;
+    @FXML
+    private TableColumn<Pedido, String> colSabor;
+    @FXML
+    private TableColumn<Pedido, String> colCliente;
+    @FXML
+    private TableColumn<Pedido, String> colFecha;
+    @FXML
+    private TableColumn<Pedido, String> colEstado;
+    @FXML
+    private TableColumn<Pedido, String> colDetalle;
+    @FXML
+    private TableColumn<Pedido, String> colPrecio;
+
+    @FXML
+    private TextField txtFiltro;
+    @FXML
+    private TextField txtNuevaFecha;
+
+
+    @FXML
+    private TableView<Pedido> tabla;
+
+
+    private final ObservableList<Pedido> pedidos = FXCollections.observableArrayList();
+
+
+    private FilteredList<Pedido> filtrados;
+
+
+    public void initialize() {
+
+
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colSabor.setCellValueFactory(new PropertyValueFactory<>("sabor"));
+        colFecha.setCellValueFactory(new PropertyValueFactory<>("fechaEntrega"));
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+
+
+        colCliente.setCellValueFactory(cell -> new SimpleStringProperty(
+                cell.getValue().getCliente().getNombre()
+        ));
+
+
+        colDetalle.setCellValueFactory(cell ->
+                {
+                    if (cell.getValue().getTipo().equals("Torta")) {
+                        Torta torta = (Torta) cell.getValue();
+                        return new SimpleStringProperty(torta.getPorciones() + " porciones - " + torta.getRelleno());
+                    } else {
+                        Cupcake cupcake = (Cupcake) cell.getValue();
+                        return new SimpleStringProperty(cupcake.getUnidades() + " unidades - " + cupcake.getCobertura());
+                    }
+                }
+        );
+
+
+        colPrecio.setCellValueFactory(cell -> new SimpleStringProperty(
+                "$" + cell.getValue().calcularPrecio()
+        ));
+
+        filtrados = new FilteredList<>(pedidos);
+
+        tabla.setItems(filtrados);
+
+        recargarTabla();
+    }
+
+
+    private void recargarTabla() {
+        try {
+            pedidos.setAll(pedidoService.getAllPedidos());
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error al leer la base de datos: " + e.getMessage()).showAndWait();
+        }
+    }
+
+    @FXML
+    public void filtrar() {
+        String text = txtFiltro.getText().toLowerCase();
+        filtrados.setPredicate(pedido -> pedido.getTipo().toLowerCase().contains(text)
+                || pedido.getEstado().toLowerCase().contains(text));
+    }
+
+    @FXML
+    public void abrirAgregar() throws Exception {
+        Parent root = new FXMLLoader(getClass().getResource("/com/duoc/triplebakery/ventanaAgregar.fxml")).load();
+        Stage stage = new Stage();
+        stage.setTitle("Registrar pedido");
+        stage.setScene(new Scene(root));
+
+
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.showAndWait();
+
+        recargarTabla();
+    }
+
+    @FXML
+    public void avanzarEstado() {
+        Pedido seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            new Alert(Alert.AlertType.WARNING, "Seleccione un pedido de la tabla").showAndWait();
+            return;
+        }
+        try {
+            pedidoService.avanzarEstado(seleccionado);
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();
+        }
+        recargarTabla();
+    }
+
+    @FXML
+    public void cambiarFecha() {
+        Pedido seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            new Alert(Alert.AlertType.WARNING, "Seleccione un pedido de la tabla").showAndWait();
+            return;
+        }
+        try {
+            pedidoService.cambiarFechaEntrega(seleccionado, txtNuevaFecha.getText().trim());
+            new Alert(Alert.AlertType.INFORMATION, "Fecha de entrega actualizada").showAndWait();
+        } catch (IllegalArgumentException e) {
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();
+        }
+        recargarTabla();
+    }
+
+    @FXML
+    public void verEtiqueta() {
+        Pedido seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            new Alert(Alert.AlertType.WARNING, "Seleccione un pedido de la tabla").showAndWait();
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, seleccionado.generarResumenEtiqueta());
+        alert.setTitle("Etiqueta del pedido");
+        alert.setHeaderText("Triple Bakery");
+        alert.showAndWait();
+    }
+
+    @FXML
+    public void eliminar() {
+        Pedido seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            new Alert(Alert.AlertType.WARNING, "Seleccione un pedido de la tabla").showAndWait();
+            return;
+        }
+        Alert confirmar = new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar el pedido " + seleccionado.getCodigo() + "?");
+        confirmar.showAndWait();
+        if (confirmar.getResult() == ButtonType.OK) {
+            try {
+                pedidoService.eliminarPedido(seleccionado);
+                pedidos.remove(seleccionado);
+            } catch (SQLException e) {
+                new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();
+            }
+        }
+    }
+}

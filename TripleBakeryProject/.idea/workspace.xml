@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ea336284-49d8-43c6-b5f5-f86c3b4c3145" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Modelo/Etiquetable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/triplebakeryproject/Ventana2.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/triplebakeryproject/Ventana2.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/triplebakeryproject/hello-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/triplebakeryproject/hello-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,12 +26,83 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Barviee"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/JoJoFruna/Triple_Bakery_Repository.git",
+    "accountId": "499a0f72-f69e-4ac5-a513-47428cba0d40"
+  }
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
         <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
       </MavenGeneralSettings>
     </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="8.629634647478858E-121" />
+      <entry key="S2" value="9.638248121789475E-31" />
+      <entry key="S5" value="9.853699485577925E-13" />
+      <entry key="S10" value="9.932302687996228E-7" />
+      <entry key="S30" value="0.011305678635408345" />
+      <entry key="S60" value="0.167010908578349" />
+      <entry key="M2" value="1.2557990820416827" />
+      <entry key="M5" value="7.46819020795935" />
+      <entry key="M10" value="14.743092783971072" />
+      <entry key="M15" value="18.62640381491316" />
+      <entry key="M30" value="23.60532703249898" />
+      <entry key="H1" value="26.602255167352176" />
+      <entry key="H2" value="28.247749665048246" />
+      <entry key="H4" value="29.110097052141263" />
+      <entry key="D1" value="29.849731318767684" />
+      <entry key="W1" value="29.978484750315413" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.000000000447374" />
+      <entry key="S30" value="1.000764815827518" />
+      <entry key="S60" value="1.027655303786397" />
+      <entry key="M2" value="1.1662988388005067" />
+      <entry key="M5" value="1.4879279389364728" />
+      <entry key="M10" value="1.6985183884025337" />
+      <entry key="M15" value="1.7872606822300714" />
+      <entry key="M30" value="1.8872771169313856" />
+      <entry key="H1" value="1.9419538825926594" />
+      <entry key="H2" value="1.970543086417424" />
+      <entry key="H4" value="1.985161451954665" />
+      <entry key="D1" value="1.9975114780791974" />
+      <entry key="W1" value="1.9996441171359052" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.3006771740239146E-27" />
+      <entry key="MS500" value="4.702958394866205E-6" />
+      <entry key="S2" value="0.04656855735827486" />
+      <entry key="S5" value="0.29324938748770907" />
+      <entry key="S10" value="0.5415255402372829" />
+      <entry key="S30" value="0.8249246311620229" />
+      <entry key="S60" value="1.084050464758573" />
+      <entry key="M2" value="2.3442701968722814" />
+      <entry key="M5" value="8.899728089315417" />
+      <entry key="M10" value="16.401615025756975" />
+      <entry key="M15" value="20.383031276569003" />
+      <entry key="M30" value="25.474803994879974" />
+      <entry key="H1" value="28.534573121037834" />
+      <entry key="H2" value="30.213274217735943" />
+      <entry key="H4" value="31.092696861414378" />
+      <entry key="D1" value="31.84680838459515" />
+      <entry key="W1" value="31.978066622947043" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8,
@@ -41,25 +113,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/darkf/OneDrive/Desktop/TripleBakery/Triple_Bakery_Repository/TripleBakeryProject&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Launcher.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/darkf/OneDrive/Desktop/TripleBakery/Triple_Bakery_Repository/TripleBakeryProject",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.example.triplebakeryproject" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>

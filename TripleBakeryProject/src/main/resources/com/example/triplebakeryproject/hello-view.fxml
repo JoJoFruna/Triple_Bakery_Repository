@@ -5,7 +5,7 @@
 <?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.triplebakeryproject.Controller.PedidosController">
   <children>
     <Label alignment="CENTER" layoutX="25.0" layoutY="25.0" prefHeight="30.0" prefWidth="850.0"
            text="Triple Bakery - Gestión de Pedidos">
@@ -15,7 +15,7 @@
     </Label>
 
     <Label layoutX="25.0" layoutY="84.0" prefHeight="17.0" prefWidth="140.0" text="Filtrar por tipo o estado"/>
-    <TextField fx:id="txtFiltro" layoutX="170.0" layoutY="80.0"  prefHeight="25.0"
+    <TextField fx:id="txtFiltro" layoutX="170.0" layoutY="80.0" onKeyReleased="#filtrar" prefHeight="25.0"
                prefWidth="335.0" promptText="Ej: Torta, Cupcake, Recibido..."/>
 
     <TableView fx:id="tabla" layoutX="25.0" layoutY="120.0" prefHeight="380.0" prefWidth="850.0">
@@ -34,13 +34,13 @@
       </columnResizePolicy>
     </TableView>
 
-    <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false"  text="Agregar"/>
-    <Button layoutX="100.0" layoutY="520.0" mnemonicParsing="false"  text="Avanzar estado"/>
-    <Button layoutX="215.0" layoutY="520.0" mnemonicParsing="false"  text="Ver etiqueta"/>
-    <Button layoutX="315.0" layoutY="520.0" mnemonicParsing="false" text="Eliminar"/>
+    <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false" onAction="#abrirAgregar" text="Agregar"/>
+    <Button layoutX="100.0" layoutY="520.0" mnemonicParsing="false" onAction="#avanzarEstado" text="Avanzar estado"/>
+    <Button layoutX="215.0" layoutY="520.0" mnemonicParsing="false" onAction="#verEtiqueta" text="Ver etiqueta"/>
+    <Button layoutX="315.0" layoutY="520.0" mnemonicParsing="false" onAction="#eliminar" text="Eliminar"/>
 
     <Label layoutX="560.0" layoutY="524.0" text="Nueva fecha"/>
     <TextField fx:id="txtNuevaFecha" layoutX="635.0" layoutY="520.0" prefWidth="130.0" promptText="dd-mm-aaaa"/>
-    <Button layoutX="775.0" layoutY="520.0" mnemonicParsing="false" text="Cambiar fecha"/>
+    <Button layoutX="775.0" layoutY="520.0" mnemonicParsing="false" onAction="#cambiarFecha" text="Cambiar fecha"/>
   </children>
 </AnchorPane>
