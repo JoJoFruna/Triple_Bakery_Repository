@@ -4,19 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ea336284-49d8-43c6-b5f5-f86c3b4c3145" name="Changes" comment="10.- Implementacion de carpeta controller con &quot;AgregarController&quot; y &quot;PedidosController&quot;">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/DAO/PedidoDAOImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="ea336284-49d8-43c6-b5f5-f86c3b4c3145" name="Changes" comment="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Controller/AgregarController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Controller/AgregarController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Controller/PedidosController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Controller/PedidosController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/HelloApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Modelo/Pedido.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Modelo/Pedido.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Repository/ClienteRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/DAO/ClienteDAOImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Repository/Datasource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/DAO/Datasource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Repository/PedidoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Repository/PedidoRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/triplebakeryproject/Service/PedidoService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -185,6 +174,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="10.- Implementacion de carpeta controller con &quot;AgregarController&quot; y &quot;PedidosController&quot;" />
-    <option name="LAST_COMMIT_MESSAGE" value="10.- Implementacion de carpeta controller con &quot;AgregarController&quot; y &quot;PedidosController&quot;" />
+    <MESSAGE value="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl." />
+    <option name="LAST_COMMIT_MESSAGE" value="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl." />
   </component>
 </project>

@@ -14,73 +14,103 @@ import java.util.List;
 
 public class PedidoDAOImpl implements PedidoDAO {
     private Datasource ds;
-    private Connection con;
 
     public PedidoDAOImpl() {
         this.ds = new Datasource();
-        this.con = ds.getConnection();
     }
 
     @Override
     public List<Pedido> findAll() throws SQLException {
         List<Pedido> lista = new ArrayList<>();
-
         String query = "select *\n" +
                        "from pedido\n" +
                        "inner join cliente\n" +
                        "on pedido.rut_cliente = cliente.rut\n" +
                        "order by pedido.codigo";
-        PreparedStatement st = con.prepareStatement(query);
-        ResultSet rs = st.executeQuery();
 
-        while (rs.next()) {
-            lista.add(crearPedido(rs));
+        Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            rs = st.executeQuery();
+
+            while (rs.next()) {
+                lista.add(crearPedido(rs));
+            }
+            return lista;
+        } finally {
+            ds.cerrar(con, st, rs);
         }
-        return lista;
     }
 
     @Override
     public Pedido findByCodigo(String codigo) throws SQLException {
         Pedido buscado = null;
-
         String query = "select *\n" +
                        "from pedido\n" +
                        "inner join cliente\n" +
                        "on pedido.rut_cliente = cliente.rut\n" +
                        "where pedido.codigo = ?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, codigo);
-        ResultSet rs = st.executeQuery();
 
-        if (rs.next()) {
-            buscado = crearPedido(rs);
+        Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, codigo);
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                buscado = crearPedido(rs);
+            }
+            return buscado;
+        } finally {
+            ds.cerrar(con, st, rs);
         }
-        return buscado;
     }
 
     @Override
     public boolean add(Pedido nuevo) throws SQLException {
         String query = "insert into pedido (codigo, tipo, sabor, fecha_entrega, estado, porciones, relleno, unidades, cobertura, rut_cliente)\n" +
                        "values(?,?,?,?,?,?,?,?,?,?)";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, nuevo.getCodigo());
-        st.setString(2, nuevo.getTipo());
-        st.setString(3, nuevo.getSabor());
-        st.setString(4, aFormatoBD(nuevo.getFechaEntrega()));
-        st.setString(5, nuevo.getEstado());
-        llenarDatosPropios(st, nuevo, 6);
-        st.setString(10, nuevo.getCliente().getRut());
-        int row = st.executeUpdate();
-        return row > 0;
+
+        Connection con = null;
+        PreparedStatement st = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, nuevo.getCodigo());
+            st.setString(2, nuevo.getTipo());
+            st.setString(3, nuevo.getSabor());
+            st.setString(4, aFormatoBD(nuevo.getFechaEntrega()));
+            st.setString(5, nuevo.getEstado());
+            llenarDatosPropios(st, nuevo, 6);
+            st.setString(10, nuevo.getCliente().getRut());
+            int row = st.executeUpdate();
+            return row > 0;
+        } finally {
+            ds.cerrar(con, st);
+        }
     }
 
     @Override
     public boolean deleteByCodigo(String codigo) throws SQLException {
         String query = "delete from pedido where codigo=?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, codigo);
-        int row = st.executeUpdate();
-        return row > 0;
+
+        Connection con = null;
+        PreparedStatement st = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, codigo);
+            int row = st.executeUpdate();
+            return row > 0;
+        } finally {
+            ds.cerrar(con, st);
+        }
     }
 
     @Override
@@ -88,35 +118,61 @@ public class PedidoDAOImpl implements PedidoDAO {
         String query = "update pedido\n" +
                        "set sabor=?, fecha_entrega=?, estado=?, porciones=?, relleno=?, unidades=?, cobertura=?, rut_cliente=?\n" +
                        "where codigo=?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, pedido.getSabor());
-        st.setString(2, aFormatoBD(pedido.getFechaEntrega()));
-        st.setString(3, pedido.getEstado());
-        llenarDatosPropios(st, pedido, 4);
-        st.setString(8, pedido.getCliente().getRut());
-        st.setString(9, pedido.getCodigo());
-        int row = st.executeUpdate();
-        return row > 0;
+
+        Connection con = null;
+        PreparedStatement st = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, pedido.getSabor());
+            st.setString(2, aFormatoBD(pedido.getFechaEntrega()));
+            st.setString(3, pedido.getEstado());
+            llenarDatosPropios(st, pedido, 4);
+            st.setString(8, pedido.getCliente().getRut());
+            st.setString(9, pedido.getCodigo());
+            int row = st.executeUpdate();
+            return row > 0;
+        } finally {
+            ds.cerrar(con, st);
+        }
     }
 
     @Override
     public int contarPorCliente(String rut) throws SQLException {
         String query = "select count(*) from pedido where rut_cliente = ?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, rut);
-        ResultSet rs = st.executeQuery();
-        rs.next();
-        return rs.getInt(1);
+
+        Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, rut);
+            rs = st.executeQuery();
+            rs.next();
+            return rs.getInt(1);
+        } finally {
+            ds.cerrar(con, st, rs);
+        }
     }
 
     @Override
     public int contarActivosPorTipo(String tipo) throws SQLException {
         String query = "select count(*) from pedido where tipo = ? and estado <> 'Entregado'";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, tipo);
-        ResultSet rs = st.executeQuery();
-        rs.next();
-        return rs.getInt(1);
+
+        Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, tipo);
+            rs = st.executeQuery();
+            rs.next();
+            return rs.getInt(1);
+        } finally {
+            ds.cerrar(con, st, rs);
+        }
     }
 
 

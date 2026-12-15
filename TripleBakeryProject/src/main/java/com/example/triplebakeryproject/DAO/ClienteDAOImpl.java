@@ -9,39 +9,53 @@ import java.sql.SQLException;
 
 public class ClienteDAOImpl implements ClienteDAO {
     private Datasource ds;
-    private Connection con;
 
     public ClienteDAOImpl() {
         this.ds = new Datasource();
-        this.con = ds.getConnection();
     }
 
     @Override
     public Cliente findByRut(String rut) throws SQLException {
         Cliente buscado = null;
-
         String query = "select * from cliente where rut = ?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, rut);
-        ResultSet rs = st.executeQuery();
 
-        if (rs.next()) {
-            buscado = new Cliente(
-                    rs.getString("rut"),
-                    rs.getString("nombre"),
-                    rs.getString("telefono"));
+        Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, rut);
+            rs = st.executeQuery();
+
+            if (rs.next()) {
+                buscado = new Cliente(
+                        rs.getString("rut"),
+                        rs.getString("nombre"),
+                        rs.getString("telefono"));
+            }
+            return buscado;
+        } finally {
+            ds.cerrar(con, st, rs);
         }
-        return buscado;
     }
 
     @Override
     public boolean add(Cliente nuevo) throws SQLException {
         String query = "insert into cliente (rut, nombre, telefono) values(?,?,?)";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, nuevo.getRut());
-        st.setString(2, nuevo.getNombre());
-        st.setString(3, nuevo.getTelefono());
-        int row = st.executeUpdate();
-        return row > 0;
+
+        Connection con = null;
+        PreparedStatement st = null;
+        try {
+            con = ds.getConnection();
+            st = con.prepareStatement(query);
+            st.setString(1, nuevo.getRut());
+            st.setString(2, nuevo.getNombre());
+            st.setString(3, nuevo.getTelefono());
+            int row = st.executeUpdate();
+            return row > 0;
+        } finally {
+            ds.cerrar(con, st);
+        }
     }
 }
