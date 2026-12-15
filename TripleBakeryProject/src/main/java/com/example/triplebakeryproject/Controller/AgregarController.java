@@ -1,7 +1,7 @@
 package com.example.triplebakeryproject.Controller;
 
 import com.example.triplebakeryproject.Modelo.*;
-import com.example.triplebakeryproject.Service.PedidoService;
+import com.example.triplebakeryproject.Repository.PedidoRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -36,7 +36,7 @@ public class AgregarController {
     @FXML
     private TextField txtTelefono;
 
-    private final PedidoService service = new PedidoService();
+    private final PedidoRepository pedidoRepository = new PedidoRepository();
 
     @FXML
     public void initialize() {
@@ -71,7 +71,7 @@ public class AgregarController {
     @FXML
     public void buscarCliente() {
         try {
-            Cliente cliente = service.buscarCliente(txtRutCliente.getText().trim().toUpperCase());
+            Cliente cliente = pedidoRepository.buscarCliente(txtRutCliente.getText().trim().toUpperCase());
             if (cliente != null) {
                 txtNombreCliente.setText(cliente.getNombre());
                 txtTelefono.setText(cliente.getTelefono());
@@ -112,7 +112,7 @@ public class AgregarController {
                 }
                 Torta torta = new Torta(codigo, cmbSabor.getValue(), fechaEntrega,
                         cliente, cantidad, cmbRelleno.getValue());
-                service.agregarPedido(torta);
+                pedidoRepository.agregarPedido(torta);
             } else if (cmbTipo.getValue().equals("Cupcake")) {
                 if (cmbCobertura.getValue() == null) {
                     new Alert(Alert.AlertType.WARNING, "Seleccione el tipo de cobertura").showAndWait();
@@ -120,7 +120,7 @@ public class AgregarController {
                 }
                 Cupcake cupcake = new Cupcake(codigo, cmbSabor.getValue(), fechaEntrega,
                         cliente, cantidad, cmbCobertura.getValue());
-                service.agregarPedido(cupcake);
+                pedidoRepository.agregarPedido(cupcake);
             }
 
             new Alert(Alert.AlertType.INFORMATION, "Pedido registrado correctamente").showAndWait();

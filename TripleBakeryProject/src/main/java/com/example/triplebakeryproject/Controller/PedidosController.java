@@ -3,7 +3,7 @@ package com.example.triplebakeryproject.Controller;
 import com.example.triplebakeryproject.Modelo.Cupcake;
 import com.example.triplebakeryproject.Modelo.Pedido;
 import com.example.triplebakeryproject.Modelo.Torta;
-import com.example.triplebakeryproject.Service.PedidoService;
+import com.example.triplebakeryproject.Repository.PedidoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,7 +21,7 @@ import java.sql.SQLException;
 
 public class PedidosController {
 
-    private final PedidoService pedidoService = new PedidoService();
+    private final PedidoRepository pedidoRepository = new PedidoRepository();
 
 
     @FXML
@@ -99,7 +99,7 @@ public class PedidosController {
 
     private void recargarTabla() {
         try {
-            pedidos.setAll(pedidoService.getAllPedidos());
+            pedidos.setAll(pedidoRepository.getAllPedidos());
         } catch (SQLException e) {
             new Alert(Alert.AlertType.ERROR, "Error al leer la base de datos: " + e.getMessage()).showAndWait();
         }
@@ -114,7 +114,7 @@ public class PedidosController {
 
     @FXML
     public void abrirAgregar() throws Exception {
-        Parent root = new FXMLLoader(getClass().getResource("/com/duoc/triplebakery/ventanaAgregar.fxml")).load();
+        Parent root = new FXMLLoader(getClass().getResource("/com/example/triplebakeryproject/Ventana2.fxml")).load();
         Stage stage = new Stage();
         stage.setTitle("Registrar pedido");
         stage.setScene(new Scene(root));
@@ -134,7 +134,7 @@ public class PedidosController {
             return;
         }
         try {
-            pedidoService.avanzarEstado(seleccionado);
+            pedidoRepository.avanzarEstado(seleccionado);
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
         } catch (SQLException e) {
@@ -151,7 +151,7 @@ public class PedidosController {
             return;
         }
         try {
-            pedidoService.cambiarFechaEntrega(seleccionado, txtNuevaFecha.getText().trim());
+            pedidoRepository.cambiarFechaEntrega(seleccionado, txtNuevaFecha.getText().trim());
             new Alert(Alert.AlertType.INFORMATION, "Fecha de entrega actualizada").showAndWait();
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
@@ -187,7 +187,7 @@ public class PedidosController {
         confirmar.showAndWait();
         if (confirmar.getResult() == ButtonType.OK) {
             try {
-                pedidoService.eliminarPedido(seleccionado);
+                pedidoRepository.eliminarPedido(seleccionado);
                 pedidos.remove(seleccionado);
             } catch (SQLException e) {
                 new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();

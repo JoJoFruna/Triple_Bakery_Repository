@@ -1,4 +1,4 @@
-package com.example.triplebakeryproject.Repository;
+package com.example.triplebakeryproject.DAO;
 
 import com.example.triplebakeryproject.Modelo.Cliente;
 
@@ -7,16 +7,16 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class ClienteRepository {
+public class ClienteDAOImpl implements ClienteDAO {
     private Datasource ds;
     private Connection con;
 
-    public ClienteRepository() {
+    public ClienteDAOImpl() {
         this.ds = new Datasource();
         this.con = ds.getConnection();
     }
 
-
+    @Override
     public Cliente findByRut(String rut) throws SQLException {
         Cliente buscado = null;
 
@@ -34,7 +34,7 @@ public class ClienteRepository {
         return buscado;
     }
 
-
+    @Override
     public boolean add(Cliente nuevo) throws SQLException {
         String query = "insert into cliente (rut, nombre, telefono) values(?,?,?)";
         PreparedStatement st = con.prepareStatement(query);

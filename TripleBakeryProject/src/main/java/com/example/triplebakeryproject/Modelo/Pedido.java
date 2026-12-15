@@ -34,21 +34,21 @@ public abstract class Pedido implements Etiquetable {
 
     public abstract int calcularPrecio();
 
+    // Avanza al estado siguiente. Retorna true si pudo avanzar y false si ya estaba "Entregado"
     public boolean avanzarEstado() {
         switch (estado) {
             case "Recibido":
                 estado = "En preparación";
-                break;
+                return true;
             case "En preparación":
                 estado = "Listo para retiro";
-                 break;
+                return true;
             case "Listo para retiro":
                 estado = "Entregado";
-                break;
+                return true;
             default:
-                break;
+                return false;
         }
-        return false;
     }
 
     // Getters y setters

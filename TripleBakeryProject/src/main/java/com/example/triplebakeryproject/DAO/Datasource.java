@@ -1,4 +1,4 @@
-package com.example.triplebakeryproject.Repository;
+package com.example.triplebakeryproject.DAO;
 
 import java.sql.DriverManager;
 import java.sql.Connection;
