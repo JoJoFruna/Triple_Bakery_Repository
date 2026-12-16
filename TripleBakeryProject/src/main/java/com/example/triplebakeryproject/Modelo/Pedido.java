@@ -6,10 +6,10 @@ public abstract class Pedido implements Etiquetable {
 
     public static final String[] SABORES = {"Vainilla", "Chocolate", "Red Velvet", "Zanahoria"};
 
-    private String codigo;       // No tiene setter: no se puede modificar una vez registrado (C5)
-    private String tipo;         // "Torta" o "Cupcake", lo asigna cada subclase
+    private String codigo;
+    private String tipo;
     private String sabor;
-    private String fechaEntrega;  // Formato dd-mm-aaaa, por ejemplo "20-12-2026"
+    private String fechaEntrega;
     private String estado;
     private Cliente cliente;
 
@@ -34,7 +34,6 @@ public abstract class Pedido implements Etiquetable {
 
     public abstract int calcularPrecio();
 
-    // Avanza al estado siguiente. Retorna true si pudo avanzar y false si ya estaba "Entregado"
     public boolean avanzarEstado() {
         switch (estado) {
             case "Recibido":
@@ -51,7 +50,6 @@ public abstract class Pedido implements Etiquetable {
         }
     }
 
-    // Getters y setters
 
     public String getCodigo() {
         return codigo;

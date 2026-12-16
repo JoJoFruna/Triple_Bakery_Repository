@@ -3,7 +3,7 @@ package com.example.triplebakeryproject.Controller;
 import com.example.triplebakeryproject.Modelo.Cupcake;
 import com.example.triplebakeryproject.Modelo.Pedido;
 import com.example.triplebakeryproject.Modelo.Torta;
-import com.example.triplebakeryproject.Repository.PedidoRepository;
+import com.example.triplebakeryproject.Service.PedidoService;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,13 +21,7 @@ import java.sql.SQLException;
 
 public class PedidosController {
 
-
-    private PedidoRepository pedidoRepository;
-
-    public void setPedidoRepository(PedidoRepository pedidoRepository) {
-        this.pedidoRepository = pedidoRepository;
-        recargarTabla();
-    }
+    private final PedidoService pedidoService = new PedidoService();
 
 
     @FXML
@@ -98,12 +92,14 @@ public class PedidosController {
         filtrados = new FilteredList<>(pedidos);
 
         tabla.setItems(filtrados);
+
+        recargarTabla();
     }
 
 
     private void recargarTabla() {
         try {
-            pedidos.setAll(pedidoRepository.getAllPedidos());
+            pedidos.setAll(pedidoService.getAllPedidos());
         } catch (SQLException e) {
             new Alert(Alert.AlertType.ERROR, "Error al leer la base de datos: " + e.getMessage()).showAndWait();
         }
@@ -118,12 +114,7 @@ public class PedidosController {
 
     @FXML
     public void abrirAgregar() throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/triplebakeryproject/Ventana2.fxml"));
-        Parent root = loader.load();
-        AgregarController agregarController = loader.getController();
-
-        agregarController.setPedidoRepository(pedidoRepository);
-
+        Parent root = new FXMLLoader(getClass().getResource("/com/example/triplebakeryproject/Ventana2.fxml")).load();
         Stage stage = new Stage();
         stage.setTitle("Registrar pedido");
         stage.setScene(new Scene(root));
@@ -132,20 +123,7 @@ public class PedidosController {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();
 
-        Pedido nuevo = agregarController.getPedidoCreado();
-        if (nuevo != null) {
-            recargarTabla();
-            seleccionarPedido(nuevo.getCodigo());
-        }
-    }
-
-    private void seleccionarPedido(String codigo) {
-        for (Pedido pedido : tabla.getItems()) {
-            if (pedido.getCodigo().equals(codigo)) {
-                tabla.getSelectionModel().select(pedido);
-                tabla.scrollTo(pedido);
-            }
-        }
+        recargarTabla();
     }
 
     @FXML
@@ -156,7 +134,7 @@ public class PedidosController {
             return;
         }
         try {
-            pedidoRepository.avanzarEstado(seleccionado);
+            pedidoService.avanzarEstado(seleccionado);
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
         } catch (SQLException e) {
@@ -173,7 +151,7 @@ public class PedidosController {
             return;
         }
         try {
-            pedidoRepository.cambiarFechaEntrega(seleccionado, txtNuevaFecha.getText().trim());
+            pedidoService.cambiarFechaEntrega(seleccionado, txtNuevaFecha.getText().trim());
             new Alert(Alert.AlertType.INFORMATION, "Fecha de entrega actualizada").showAndWait();
         } catch (IllegalArgumentException e) {
             new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
@@ -209,10 +187,8 @@ public class PedidosController {
         confirmar.showAndWait();
         if (confirmar.getResult() == ButtonType.OK) {
             try {
-                pedidoRepository.eliminarPedido(seleccionado);
+                pedidoService.eliminarPedido(seleccionado);
                 pedidos.remove(seleccionado);
-            } catch (IllegalArgumentException e) {
-                new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
             } catch (SQLException e) {
                 new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();
             }

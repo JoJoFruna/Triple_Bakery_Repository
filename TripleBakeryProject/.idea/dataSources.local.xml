@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="dataSourceStorageLocal" created-in="IU-263.8311.190">
+  <component name="dataSourceStorageLocal" created-in="IU-262.10968.63">
     <data-source name="triple_bakery@localhost" uuid="4f7c8629-21d5-4ac3-a0cc-028d5df8b8e3">
       <database-info product="MySQL" version="5.5.5-10.11.19-MariaDB" jdbc-version="4.2" driver-name="MySQL Connector/J" driver-version="mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)" dbms="MARIADB" exact-version="10.11.19" exact-driver-version="9.7">
         <extra-name-characters>$</extra-name-characters>

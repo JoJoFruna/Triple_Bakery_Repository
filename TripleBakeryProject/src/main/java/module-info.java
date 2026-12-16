@@ -4,6 +4,10 @@ module com.example.triplebakeryproject {
     requires java.sql;
     requires mysql.connector.j;
 
+    requires org.controlsfx.controls;
+    requires net.synedra.validatorfx;
+    requires org.kordamp.bootstrapfx.core;
+
     opens com.example.triplebakeryproject.Modelo to javafx.base;
 
     opens com.example.triplebakeryproject to javafx.fxml;
