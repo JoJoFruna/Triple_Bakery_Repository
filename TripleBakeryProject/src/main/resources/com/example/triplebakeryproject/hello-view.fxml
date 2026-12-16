@@ -4,19 +4,19 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17.0.12"
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.triplebakeryproject.Controller.PedidosController">
   <children>
-    <Label alignment="CENTER" layoutX="25.0" layoutY="25.0" prefHeight="30.0" prefWidth="850.0"
+    <Label alignment="CENTER" layoutX="25.0" layoutY="25.0" prefHeight="30.0" prefWidth="850.0" styleClass="titulo"
            text="Triple Bakery - Gestión de Pedidos">
       <font>
         <Font name="System Bold" size="24.0"/>
       </font>
     </Label>
 
-    <Label layoutX="25.0" layoutY="84.0" prefHeight="17.0" prefWidth="140.0" text="Filtrar por tipo o estado"/>
+    <Label layoutX="25.0" layoutY="84.0" prefHeight="17.0" prefWidth="140.0" text="Buscar"/>
     <TextField fx:id="txtFiltro" layoutX="170.0" layoutY="80.0" onKeyReleased="#filtrar" prefHeight="25.0"
-               prefWidth="335.0" promptText="Ej: Torta, Cupcake, Recibido..."/>
+               prefWidth="335.0" promptText="Código, cliente, RUT, tipo o estado..."/>
 
     <TableView fx:id="tabla" layoutX="25.0" layoutY="120.0" prefHeight="380.0" prefWidth="850.0">
       <columns>
@@ -35,9 +35,10 @@
     </TableView>
 
     <Button layoutX="25.0" layoutY="520.0" mnemonicParsing="false" onAction="#abrirAgregar" text="Agregar"/>
-    <Button layoutX="100.0" layoutY="520.0" mnemonicParsing="false" onAction="#avanzarEstado" text="Avanzar estado"/>
-    <Button layoutX="215.0" layoutY="520.0" mnemonicParsing="false" onAction="#verEtiqueta" text="Ver etiqueta"/>
-    <Button layoutX="315.0" layoutY="520.0" mnemonicParsing="false" onAction="#eliminar" text="Eliminar"/>
+    <Button layoutX="100.0" layoutY="520.0" mnemonicParsing="false" onAction="#abrirEditar" text="Editar"/>
+    <Button layoutX="165.0" layoutY="520.0" mnemonicParsing="false" onAction="#avanzarEstado" text="Avanzar estado"/>
+    <Button layoutX="280.0" layoutY="520.0" mnemonicParsing="false" onAction="#verEtiqueta" text="Ver etiqueta"/>
+    <Button layoutX="380.0" layoutY="520.0" mnemonicParsing="false" onAction="#eliminar" text="Eliminar"/>
 
     <Label layoutX="560.0" layoutY="524.0" text="Nueva fecha"/>
     <TextField fx:id="txtNuevaFecha" layoutX="635.0" layoutY="520.0" prefWidth="130.0" promptText="dd-mm-aaaa"/>

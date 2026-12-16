@@ -1,0 +1,57 @@
+.root {
+    -fx-background-color: #fff8f0;
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #5b3a29;
+}
+
+.titulo {
+    -fx-text-fill: #b5577a;
+}
+
+.button {
+    -fx-background-color: #e8a0b4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #d4849b;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #e3c9b5;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #d4849b;
+}
+
+.table-view {
+    -fx-border-color: #e3c9b5;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f9e0b8;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #5b3a29;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #f3c6d3;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #5b3a29;
+}
