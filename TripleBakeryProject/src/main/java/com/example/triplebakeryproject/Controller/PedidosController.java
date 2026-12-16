@@ -21,7 +21,13 @@ import java.sql.SQLException;
 
 public class PedidosController {
 
-    private final PedidoRepository pedidoRepository = new PedidoRepository();
+
+    private PedidoRepository pedidoRepository;
+
+    public void setPedidoRepository(PedidoRepository pedidoRepository) {
+        this.pedidoRepository = pedidoRepository;
+        recargarTabla();
+    }
 
 
     @FXML
@@ -92,8 +98,6 @@ public class PedidosController {
         filtrados = new FilteredList<>(pedidos);
 
         tabla.setItems(filtrados);
-
-        recargarTabla();
     }
 
 
@@ -114,7 +118,12 @@ public class PedidosController {
 
     @FXML
     public void abrirAgregar() throws Exception {
-        Parent root = new FXMLLoader(getClass().getResource("/com/example/triplebakeryproject/Ventana2.fxml")).load();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/triplebakeryproject/Ventana2.fxml"));
+        Parent root = loader.load();
+        AgregarController agregarController = loader.getController();
+
+        agregarController.setPedidoRepository(pedidoRepository);
+
         Stage stage = new Stage();
         stage.setTitle("Registrar pedido");
         stage.setScene(new Scene(root));
@@ -123,7 +132,20 @@ public class PedidosController {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.showAndWait();
 
-        recargarTabla();
+        Pedido nuevo = agregarController.getPedidoCreado();
+        if (nuevo != null) {
+            recargarTabla();
+            seleccionarPedido(nuevo.getCodigo());
+        }
+    }
+
+    private void seleccionarPedido(String codigo) {
+        for (Pedido pedido : tabla.getItems()) {
+            if (pedido.getCodigo().equals(codigo)) {
+                tabla.getSelectionModel().select(pedido);
+                tabla.scrollTo(pedido);
+            }
+        }
     }
 
     @FXML
@@ -189,6 +211,8 @@ public class PedidosController {
             try {
                 pedidoRepository.eliminarPedido(seleccionado);
                 pedidos.remove(seleccionado);
+            } catch (IllegalArgumentException e) {
+                new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
             } catch (SQLException e) {
                 new Alert(Alert.AlertType.ERROR, "Error en la base de datos: " + e.getMessage()).showAndWait();
             }

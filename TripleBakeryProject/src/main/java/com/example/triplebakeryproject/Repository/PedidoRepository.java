@@ -6,8 +6,6 @@ import com.example.triplebakeryproject.Modelo.Cliente;
 import com.example.triplebakeryproject.Modelo.Cupcake;
 import com.example.triplebakeryproject.Modelo.Pedido;
 import com.example.triplebakeryproject.Modelo.Torta;
-import com.example.triplebakeryproject.DAO.ClienteDAOImpl;
-import com.example.triplebakeryproject.DAO.PedidoDAOImpl;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -19,11 +17,14 @@ public class PedidoRepository {
     private static final int MAX_TORTAS_ACTIVAS = 5;
     private static final int MAX_CUPCAKES_ACTIVOS = 8;
 
-    private PedidoDAO pedidoDAO = new PedidoDAOImpl();
-    private ClienteDAO clienteDAO = new ClienteDAOImpl();
 
-    public PedidoRepository() {
+    private PedidoDAO pedidoDAO;
+    private ClienteDAO clienteDAO;
 
+
+    public PedidoRepository(PedidoDAO pedidoDAO, ClienteDAO clienteDAO) {
+        this.pedidoDAO = pedidoDAO;
+        this.clienteDAO = clienteDAO;
     }
 
     public List<Pedido> getAllPedidos() throws SQLException {
@@ -52,9 +53,13 @@ public class PedidoRepository {
 
 
         if (clienteDAO.findByRut(pedido.getCliente().getRut()) == null) {
-            clienteDAO.add(pedido.getCliente());
+            if (!clienteDAO.add(pedido.getCliente())) {
+                throw new IllegalArgumentException("No se pudo registrar el cliente.");
+            }
         }
-        pedidoDAO.add(pedido);
+        if (!pedidoDAO.add(pedido)) {
+            throw new IllegalArgumentException("No se pudo registrar el pedido.");
+        }
     }
 
 
@@ -62,18 +67,24 @@ public class PedidoRepository {
         if (!pedido.avanzarEstado()) {
             throw new IllegalArgumentException("El pedido " + pedido.getCodigo() + " ya fue entregado.");
         }
-        pedidoDAO.update(pedido);
+        if (!pedidoDAO.update(pedido)) {
+            throw new IllegalArgumentException("No se pudo actualizar el pedido " + pedido.getCodigo() + ".");
+        }
     }
 
 
     public void cambiarFechaEntrega(Pedido pedido, String nuevaFecha) throws SQLException {
         validarFechaEntrega(nuevaFecha);
         pedido.setFechaEntrega(nuevaFecha);
-        pedidoDAO.update(pedido);
+        if (!pedidoDAO.update(pedido)) {
+            throw new IllegalArgumentException("No se pudo actualizar el pedido " + pedido.getCodigo() + ".");
+        }
     }
 
     public void eliminarPedido(Pedido pedido) throws SQLException {
-        pedidoDAO.deleteByCodigo(pedido.getCodigo());
+        if (!pedidoDAO.deleteByCodigo(pedido.getCodigo())) {
+            throw new IllegalArgumentException("No se encontró el pedido " + pedido.getCodigo() + " para eliminarlo.");
+        }
     }
 
 

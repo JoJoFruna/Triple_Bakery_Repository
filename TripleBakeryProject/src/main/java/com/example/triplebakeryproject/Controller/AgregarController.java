@@ -36,7 +36,20 @@ public class AgregarController {
     @FXML
     private TextField txtTelefono;
 
-    private final PedidoRepository pedidoRepository = new PedidoRepository();
+
+    private PedidoRepository pedidoRepository;
+
+    public void setPedidoRepository(PedidoRepository pedidoRepository) {
+        this.pedidoRepository = pedidoRepository;
+    }
+
+
+    private Pedido pedidoCreado = null;
+
+
+    public Pedido getPedidoCreado() {
+        return pedidoCreado;
+    }
 
     @FXML
     public void initialize() {
@@ -113,6 +126,7 @@ public class AgregarController {
                 Torta torta = new Torta(codigo, cmbSabor.getValue(), fechaEntrega,
                         cliente, cantidad, cmbRelleno.getValue());
                 pedidoRepository.agregarPedido(torta);
+                pedidoCreado = torta;
             } else if (cmbTipo.getValue().equals("Cupcake")) {
                 if (cmbCobertura.getValue() == null) {
                     new Alert(Alert.AlertType.WARNING, "Seleccione el tipo de cobertura").showAndWait();
@@ -121,6 +135,7 @@ public class AgregarController {
                 Cupcake cupcake = new Cupcake(codigo, cmbSabor.getValue(), fechaEntrega,
                         cliente, cantidad, cmbCobertura.getValue());
                 pedidoRepository.agregarPedido(cupcake);
+                pedidoCreado = cupcake;
             }
 
             new Alert(Alert.AlertType.INFORMATION, "Pedido registrado correctamente").showAndWait();

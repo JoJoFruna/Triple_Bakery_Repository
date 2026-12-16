@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ea336284-49d8-43c6-b5f5-f86c3b4c3145" name="Changes" comment="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="ea336284-49d8-43c6-b5f5-f86c3b4c3145" name="Changes" comment="13.- Modificacion en AgregarController, PedidoRepository y PedidoController. Eliminacion de HelloController ." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -34,12 +32,12 @@
     &quot;assignee&quot;: &quot;Barviee&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/JoJoFruna/Triple_Bakery_Repository.git&quot;,
-    &quot;accountId&quot;: &quot;036ba2c2-4c71-4f5b-891b-2a1a1d7ef302&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/JoJoFruna/Triple_Bakery_Repository.git",
+    "accountId": "499a0f72-f69e-4ac5-a513-47428cba0d40"
   }
-}</component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -49,61 +47,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000446803496077" />
-      <entry key="MS500" value="1.1349246354343054" />
-      <entry key="S2" value="1.6795274533168234" />
-      <entry key="S5" value="2.502256414610237" />
-      <entry key="S10" value="4.273681933326079" />
-      <entry key="S30" value="9.20507872884457" />
-      <entry key="S60" value="11.965120225236813" />
-      <entry key="M2" value="13.921603174263812" />
-      <entry key="M5" value="18.124892377963455" />
-      <entry key="M10" value="24.963213757052454" />
-      <entry key="M15" value="29.517772093305023" />
-      <entry key="M30" value="36.18512562798832" />
-      <entry key="H1" value="40.61686060825565" />
-      <entry key="H2" value="43.177313799711925" />
-      <entry key="H4" value="44.55421565619798" />
-      <entry key="D1" value="45.75410441058487" />
-      <entry key="W1" value="45.9647493075297" />
+      <entry key="MS100" value="1.000000000000034" />
+      <entry key="MS500" value="1.003716857911308" />
+      <entry key="S2" value="1.5454459589061411" />
+      <entry key="S5" value="2.8506346140126517" />
+      <entry key="S10" value="4.831153015812759" />
+      <entry key="S30" value="10.172104585444425" />
+      <entry key="S60" value="13.291166668944978" />
+      <entry key="M2" value="15.528520867518857" />
+      <entry key="M5" value="19.92169293906046" />
+      <entry key="M10" value="26.824879364063577" />
+      <entry key="M15" value="31.409262081569224" />
+      <entry key="M30" value="38.11895060938257" />
+      <entry key="H1" value="42.5798110969944" />
+      <entry key="H2" value="45.15764439007112" />
+      <entry key="H4" value="46.544073158437044" />
+      <entry key="D1" value="47.752369288446594" />
+      <entry key="W1" value="47.96450031172934" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="5.438640663977703E-233" />
-      <entry key="S2" value="8.58761550369546E-59" />
-      <entry key="S5" value="5.9367537678952466E-24" />
-      <entry key="S10" value="2.4365454588837776E-12" />
-      <entry key="S30" value="1.34665661192202E-4" />
-      <entry key="S60" value="0.011920923135440022" />
-      <entry key="M2" value="0.12561486995905013" />
-      <entry key="M5" value="0.6102030619570135" />
-      <entry key="M10" value="1.0877184494761503" />
-      <entry key="M15" value="1.327859309679586" />
-      <entry key="M30" value="1.6267385358788173" />
-      <entry key="H1" value="1.8029345132243673" />
-      <entry key="H2" value="1.8987004591956116" />
-      <entry key="H4" value="1.9486376685675575" />
-      <entry key="D1" value="1.991338820299378" />
-      <entry key="W1" value="1.9987601961008898" />
+      <entry key="MS500" value="8.89522065476966E-236" />
+      <entry key="S2" value="1.7269874494008012E-59" />
+      <entry key="S5" value="3.1254724318038904E-24" />
+      <entry key="S10" value="1.7679005726002825E-12" />
+      <entry key="S30" value="1.2100908407953684E-4" />
+      <entry key="S60" value="0.011300312162759396" />
+      <entry key="M2" value="0.1223013721480687" />
+      <entry key="M5" value="0.6037129518695868" />
+      <entry key="M10" value="1.081918508141346" />
+      <entry key="M15" value="1.3231348231725817" />
+      <entry key="M30" value="1.623842011902838" />
+      <entry key="H1" value="1.8013286713372447" />
+      <entry key="H2" value="1.897854701367455" />
+      <entry key="H4" value="1.9482036192879089" />
+      <entry key="D1" value="1.9912648866460514" />
+      <entry key="W1" value="1.9987495946191596" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8586062667464325" />
-      <entry key="MS500" value="1.1024766225510196" />
-      <entry key="S2" value="1.6687788908561312" />
-      <entry key="S5" value="2.4961844444583465" />
-      <entry key="S10" value="4.268620719866767" />
-      <entry key="S30" value="9.201497706106245" />
-      <entry key="S60" value="11.973331737120576" />
-      <entry key="M2" value="14.037427961144681" />
-      <entry key="M5" value="18.711351764639456" />
-      <entry key="M10" value="26.025000068331874" />
-      <entry key="M15" value="30.822657342263035" />
-      <entry key="M30" value="37.796412736790586" />
-      <entry key="H1" value="42.410794421393575" />
-      <entry key="H2" value="45.07115132841881" />
-      <entry key="H4" value="46.50032511196653" />
-      <entry key="D1" value="47.745007875127854" />
-      <entry key="W1" value="47.96344696001936" />
+      <entry key="MS100" value="0.9460576467256178" />
+      <entry key="MS500" value="0.9924096420910076" />
+      <entry key="S2" value="1.5339282713515079" />
+      <entry key="S5" value="2.8394981674547517" />
+      <entry key="S10" value="4.822233983099126" />
+      <entry key="S30" value="10.166768970853651" />
+      <entry key="S60" value="13.297839276249896" />
+      <entry key="M2" value="15.640721033424219" />
+      <entry key="M5" value="20.501683656194608" />
+      <entry key="M10" value="27.880887896977733" />
+      <entry key="M15" value="32.70942705087609" />
+      <entry key="M30" value="39.727329876449744" />
+      <entry key="H1" value="44.3721276541702" />
+      <entry key="H2" value="47.050628607729095" />
+      <entry key="H4" value="48.48974426740256" />
+      <entry key="D1" value="49.743198025251175" />
+      <entry key="W1" value="49.963187247315815" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -154,8 +152,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
@@ -175,6 +172,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="10.- Implementacion de carpeta controller con &quot;AgregarController&quot; y &quot;PedidosController&quot;" />
     <MESSAGE value="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl." />
-    <option name="LAST_COMMIT_MESSAGE" value="11°. Renonbreamiento y reorganizacion de carpetas y clases, PedidoService cambia a PedidoRepository, ClienteRepository Y PedidoRepositori cambia a ClienteDAOImpl y PedidoDAOImpl respectivamente, añadido de interfaces cliente y pedido, añadido de metodos override en ClienteDAOImpl y PedidoDAOImpl." />
+    <MESSAGE value="13.- Modificacion en AgregarController, PedidoRepository y PedidoController. Eliminacion de HelloController ." />
+    <option name="LAST_COMMIT_MESSAGE" value="13.- Modificacion en AgregarController, PedidoRepository y PedidoController. Eliminacion de HelloController ." />
   </component>
 </project>
