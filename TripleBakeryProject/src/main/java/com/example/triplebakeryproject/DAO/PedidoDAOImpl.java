@@ -20,7 +20,7 @@ public class PedidoDAOImpl implements PedidoDAO {
     }
 
     @Override
-    public List<Pedido> findAll() throws SQLException {
+    public List<Pedido> findAll() throws PersistenciaException {
         List<Pedido> lista = new ArrayList<>();
         String query = "select *\n" +
                        "from pedido\n" +
@@ -40,13 +40,15 @@ public class PedidoDAOImpl implements PedidoDAO {
                 lista.add(crearPedido(rs));
             }
             return lista;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron cargar los pedidos desde la base de datos.", e);
         } finally {
             ds.cerrar(con, st, rs);
         }
     }
 
     @Override
-    public Pedido findByCodigo(String codigo) throws SQLException {
+    public Pedido findByCodigo(String codigo) throws PersistenciaException {
         Pedido buscado = null;
         String query = "select *\n" +
                        "from pedido\n" +
@@ -67,13 +69,15 @@ public class PedidoDAOImpl implements PedidoDAO {
                 buscado = crearPedido(rs);
             }
             return buscado;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo buscar el pedido " + codigo + " en la base de datos.", e);
         } finally {
             ds.cerrar(con, st, rs);
         }
     }
 
     @Override
-    public boolean add(Pedido nuevo) throws SQLException {
+    public boolean add(Pedido nuevo) throws PersistenciaException {
         String query = "insert into pedido (codigo, tipo, sabor, fecha_entrega, estado, porciones, relleno, unidades, cobertura, rut_cliente)\n" +
                        "values(?,?,?,?,?,?,?,?,?,?)";
 
@@ -91,13 +95,15 @@ public class PedidoDAOImpl implements PedidoDAO {
             st.setString(10, nuevo.getCliente().getRut());
             int row = st.executeUpdate();
             return row > 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo registrar el pedido " + nuevo.getCodigo() + " en la base de datos.", e);
         } finally {
             ds.cerrar(con, st);
         }
     }
 
     @Override
-    public boolean deleteByCodigo(String codigo) throws SQLException {
+    public boolean deleteByCodigo(String codigo) throws PersistenciaException {
         String query = "delete from pedido where codigo=?";
 
         Connection con = null;
@@ -108,13 +114,15 @@ public class PedidoDAOImpl implements PedidoDAO {
             st.setString(1, codigo);
             int row = st.executeUpdate();
             return row > 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar el pedido " + codigo + " de la base de datos.", e);
         } finally {
             ds.cerrar(con, st);
         }
     }
 
     @Override
-    public boolean update(Pedido pedido) throws SQLException {
+    public boolean update(Pedido pedido) throws PersistenciaException {
         String query = "update pedido\n" +
                        "set sabor=?, fecha_entrega=?, estado=?, porciones=?, relleno=?, unidades=?, cobertura=?, rut_cliente=?\n" +
                        "where codigo=?";
@@ -132,13 +140,15 @@ public class PedidoDAOImpl implements PedidoDAO {
             st.setString(9, pedido.getCodigo());
             int row = st.executeUpdate();
             return row > 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo actualizar el pedido " + pedido.getCodigo() + " en la base de datos.", e);
         } finally {
             ds.cerrar(con, st);
         }
     }
 
     @Override
-    public int contarPorCliente(String rut) throws SQLException {
+    public int contarPorCliente(String rut) throws PersistenciaException {
         String query = "select count(*) from pedido where rut_cliente = ?";
 
         Connection con = null;
@@ -151,13 +161,15 @@ public class PedidoDAOImpl implements PedidoDAO {
             rs = st.executeQuery();
             rs.next();
             return rs.getInt(1);
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron contar los pedidos del cliente " + rut + ".", e);
         } finally {
             ds.cerrar(con, st, rs);
         }
     }
 
     @Override
-    public int contarActivosPorTipo(String tipo) throws SQLException {
+    public int contarActivosPorTipo(String tipo) throws PersistenciaException {
         String query = "select count(*) from pedido where tipo = ? and estado <> 'Entregado'";
 
         Connection con = null;
@@ -170,6 +182,8 @@ public class PedidoDAOImpl implements PedidoDAO {
             rs = st.executeQuery();
             rs.next();
             return rs.getInt(1);
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron contar los pedidos activos de tipo " + tipo + ".", e);
         } finally {
             ds.cerrar(con, st, rs);
         }

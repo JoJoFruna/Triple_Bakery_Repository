@@ -15,7 +15,7 @@ public class ClienteDAOImpl implements ClienteDAO {
     }
 
     @Override
-    public Cliente findByRut(String rut) throws SQLException {
+    public Cliente findByRut(String rut) throws PersistenciaException {
         Cliente buscado = null;
         String query = "select * from cliente where rut = ?";
 
@@ -35,13 +35,15 @@ public class ClienteDAOImpl implements ClienteDAO {
                         rs.getString("telefono"));
             }
             return buscado;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo buscar el cliente " + rut + " en la base de datos.", e);
         } finally {
             ds.cerrar(con, st, rs);
         }
     }
 
     @Override
-    public boolean add(Cliente nuevo) throws SQLException {
+    public boolean add(Cliente nuevo) throws PersistenciaException {
         String query = "insert into cliente (rut, nombre, telefono) values(?,?,?)";
 
         Connection con = null;
@@ -54,6 +56,8 @@ public class ClienteDAOImpl implements ClienteDAO {
             st.setString(3, nuevo.getTelefono());
             int row = st.executeUpdate();
             return row > 0;
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo registrar el cliente " + nuevo.getRut() + " en la base de datos.", e);
         } finally {
             ds.cerrar(con, st);
         }

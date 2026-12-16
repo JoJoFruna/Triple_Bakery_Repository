@@ -1,176 +1,288 @@
 package com.example.triplebakeryproject.Repository;
 
+import com.example.triplebakeryproject.DAO.ClienteDAO;
+import com.example.triplebakeryproject.DAO.PedidoDAO;
+import com.example.triplebakeryproject.DAO.PersistenciaException;
 import com.example.triplebakeryproject.Modelo.Cliente;
 import com.example.triplebakeryproject.Modelo.Cupcake;
 import com.example.triplebakeryproject.Modelo.Pedido;
 import com.example.triplebakeryproject.Modelo.Torta;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class PedidoRepository {
-    private Datasource ds;
-    private Connection con;
 
-    public PedidoRepository() {
-        this.ds = new Datasource();
-        this.con = ds.getConnection();
+
+    private static final int MAX_PEDIDOS_POR_CLIENTE = 3;
+    private static final int MAX_TORTAS_ACTIVAS = 5;
+    private static final int MAX_CUPCAKES_ACTIVOS = 8;
+
+
+    private PedidoDAO pedidoDAO;
+    private ClienteDAO clienteDAO;
+
+
+    public PedidoRepository(PedidoDAO pedidoDAO, ClienteDAO clienteDAO) {
+        this.pedidoDAO = pedidoDAO;
+        this.clienteDAO = clienteDAO;
+    }
+
+    public List<Pedido> getAllPedidos() throws PersistenciaException {
+        return pedidoDAO.findAll();
+    }
+
+    public Cliente buscarCliente(String rut) throws PersistenciaException {
+        return clienteDAO.findByRut(rut);
     }
 
 
-    public List<Pedido> findAll() throws SQLException {
-        List<Pedido> lista = new ArrayList<>();
+    public void agregarPedido(Pedido pedido) throws PersistenciaException {
 
-        String query = "select *\n" +
-                       "from pedido\n" +
-                       "inner join cliente\n" +
-                       "on pedido.rut_cliente = cliente.rut\n" +
-                       "order by pedido.codigo";
-        PreparedStatement st = con.prepareStatement(query);
-        ResultSet rs = st.executeQuery();
+        validarCliente(pedido.getCliente());
+        validarPedido(pedido);
+        validarFechaEntrega(pedido.getFechaEntrega());
 
-        while (rs.next()) {
-            lista.add(crearPedido(rs));
+
+        if (pedidoDAO.findByCodigo(pedido.getCodigo()) != null) {
+            throw new IllegalArgumentException("Ya existe un pedido con el código " + pedido.getCodigo() + ".");
         }
-        return lista;
-    }
 
 
-    public Pedido findByCodigo(String codigo) throws SQLException {
-        Pedido buscado = null;
+        validarLimitePorCliente(pedido.getCliente().getRut());
+        validarCapacidadPorTipo(pedido.getTipo());
 
-        String query = "select *\n" +
-                       "from pedido\n" +
-                       "inner join cliente\n" +
-                       "on pedido.rut_cliente = cliente.rut\n" +
-                       "where pedido.codigo = ?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, codigo);
-        ResultSet rs = st.executeQuery();
 
-        if (rs.next()) {
-            buscado = crearPedido(rs);
+        if (clienteDAO.findByRut(pedido.getCliente().getRut()) == null) {
+            if (!clienteDAO.add(pedido.getCliente())) {
+                throw new IllegalArgumentException("No se pudo registrar el cliente.");
+            }
         }
-        return buscado;
+        if (!pedidoDAO.add(pedido)) {
+            throw new IllegalArgumentException("No se pudo registrar el pedido.");
+        }
     }
 
 
-    public boolean add(Pedido nuevo) throws SQLException {
-        String query = "insert into pedido (codigo, tipo, sabor, fecha_entrega, estado, porciones, relleno, unidades, cobertura, rut_cliente)\n" +
-                       "values(?,?,?,?,?,?,?,?,?,?)";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, nuevo.getCodigo());
-        st.setString(2, nuevo.getTipo());
-        st.setString(3, nuevo.getSabor());
-        st.setString(4, aFormatoBD(nuevo.getFechaEntrega()));
-        st.setString(5, nuevo.getEstado());
-        llenarDatosPropios(st, nuevo, 6);
-        st.setString(10, nuevo.getCliente().getRut());
-        int row = st.executeUpdate();
-        return row > 0;
+    public void editarPedido(Pedido pedido) throws PersistenciaException {
+        Pedido actual = pedidoDAO.findByCodigo(pedido.getCodigo());
+        if (actual == null) {
+            throw new IllegalArgumentException("No existe un pedido con el código " + pedido.getCodigo() + ".");
+        }
+
+        validarPedido(pedido);
+
+        if (!pedido.getFechaEntrega().equals(actual.getFechaEntrega())) {
+            validarFechaEntrega(pedido.getFechaEntrega());
+        }
+
+        if (!pedidoDAO.update(pedido)) {
+            throw new IllegalArgumentException("No se pudo actualizar el pedido " + pedido.getCodigo() + ".");
+        }
     }
 
 
-    public boolean deleteByCodigo(String codigo) throws SQLException {
-        String query = "delete from pedido where codigo=?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, codigo);
-        int row = st.executeUpdate();
-        return row > 0;
+    public void avanzarEstado(Pedido pedido) throws PersistenciaException {
+        if (!pedido.avanzarEstado()) {
+            throw new IllegalArgumentException("El pedido " + pedido.getCodigo() + " ya fue entregado.");
+        }
+        if (!pedidoDAO.update(pedido)) {
+            throw new IllegalArgumentException("No se pudo actualizar el pedido " + pedido.getCodigo() + ".");
+        }
     }
 
 
-    public boolean update(Pedido pedido) throws SQLException {
-        String query = "update pedido\n" +
-                       "set sabor=?, fecha_entrega=?, estado=?, porciones=?, relleno=?, unidades=?, cobertura=?, rut_cliente=?\n" +
-                       "where codigo=?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, pedido.getSabor());
-        st.setString(2, aFormatoBD(pedido.getFechaEntrega()));
-        st.setString(3, pedido.getEstado());
-        llenarDatosPropios(st, pedido, 4);
-        st.setString(8, pedido.getCliente().getRut());
-        st.setString(9, pedido.getCodigo());
-        int row = st.executeUpdate();
-        return row > 0;
+    public void cambiarFechaEntrega(Pedido pedido, String nuevaFecha) throws PersistenciaException {
+        validarFechaEntrega(nuevaFecha);
+        pedido.setFechaEntrega(nuevaFecha);
+        if (!pedidoDAO.update(pedido)) {
+            throw new IllegalArgumentException("No se pudo actualizar el pedido " + pedido.getCodigo() + ".");
+        }
+    }
+
+    public void eliminarPedido(Pedido pedido) throws PersistenciaException {
+        if (!pedidoDAO.deleteByCodigo(pedido.getCodigo())) {
+            throw new IllegalArgumentException("No se encontró el pedido " + pedido.getCodigo() + " para eliminarlo.");
+        }
     }
 
 
-    public int contarPorCliente(String rut) throws SQLException {
-        String query = "select count(*) from pedido where rut_cliente = ?";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, rut);
-        ResultSet rs = st.executeQuery();
-        rs.next();
-        return rs.getInt(1);
+    private void validarLimitePorCliente(String rut) throws PersistenciaException {
+        if (pedidoDAO.contarPorCliente(rut) >= MAX_PEDIDOS_POR_CLIENTE) {
+            throw new IllegalArgumentException("El cliente " + rut + " ya tiene "
+                    + MAX_PEDIDOS_POR_CLIENTE + " pedidos asociados, que es el máximo permitido.");
+        }
     }
 
 
-    public int contarActivosPorTipo(String tipo) throws SQLException {
-        String query = "select count(*) from pedido where tipo = ? and estado <> 'Entregado'";
-        PreparedStatement st = con.prepareStatement(query);
-        st.setString(1, tipo);
-        ResultSet rs = st.executeQuery();
-        rs.next();
-        return rs.getInt(1);
-    }
-
-
-    private Pedido crearPedido(ResultSet rs) throws SQLException {
-        Cliente cliente = new Cliente(
-                rs.getString("rut"),
-                rs.getString("nombre"),
-                rs.getString("telefono"));
-
-        String codigo = rs.getString("codigo");
-        String sabor = rs.getString("sabor");
-        String fecha = aFormatoApp(rs.getString("fecha_entrega"));
-        String estado = rs.getString("estado");
-
-        if (rs.getString("tipo").equalsIgnoreCase("Torta")) {
-            return new Torta(codigo, sabor, fecha, estado, cliente,
-                    rs.getInt("porciones"), rs.getString("relleno"));
+    private void validarCapacidadPorTipo(String tipo) throws PersistenciaException {
+        int activos = pedidoDAO.contarActivosPorTipo(tipo);
+        int maximo;
+        if (tipo.equals("Torta")) {
+            maximo = MAX_TORTAS_ACTIVAS;
         } else {
-            return new Cupcake(codigo, sabor, fecha, estado, cliente,
-                    rs.getInt("unidades"), rs.getString("cobertura"));
+            maximo = MAX_CUPCAKES_ACTIVOS;
+        }
+        if (activos >= maximo) {
+            throw new IllegalArgumentException("Se alcanzó la capacidad máxima de pedidos de tipo "
+                    + tipo + " activos (" + maximo + ").");
         }
     }
 
 
-    private void llenarDatosPropios(PreparedStatement st, Pedido pedido, int posicion) throws SQLException {
-        st.setNull(posicion, java.sql.Types.INTEGER);
-        st.setNull(posicion + 1, java.sql.Types.VARCHAR);
-        st.setNull(posicion + 2, java.sql.Types.INTEGER);
-        st.setNull(posicion + 3, java.sql.Types.VARCHAR);
+    private void validarCliente(Cliente cliente) {
+        if (!rutValido(cliente.getRut())) {
+            throw new IllegalArgumentException("El RUT debe tener 7 u 8 dígitos, un guion y un dígito verificador (número o K). Ej: 12345678-K");
+        }
+        if (cliente.getNombre() == null || cliente.getNombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
+        }
+        if (cliente.getTelefono() == null || cliente.getTelefono().length() != 9 || !sonDigitos(cliente.getTelefono())) {
+            throw new IllegalArgumentException("El teléfono debe tener exactamente 9 dígitos.");
+        }
+    }
+
+    private void validarPedido(Pedido pedido) {
+        if (!codigoValido(pedido.getCodigo())) {
+            throw new IllegalArgumentException("El código debe tener el formato PED-XXXX (4 dígitos). Ej: PED-0001");
+        }
+        if (!estaEnLista(pedido.getSabor(), Pedido.SABORES)) {
+            throw new IllegalArgumentException("Debe seleccionar un sabor de bizcocho válido.");
+        }
 
         if (pedido.getTipo().equals("Torta")) {
             Torta torta = (Torta) pedido;
-            st.setInt(posicion, torta.getPorciones());
-            st.setString(posicion + 1, torta.getRelleno());
+            if (torta.getPorciones() < Torta.MIN_PORCIONES || torta.getPorciones() > Torta.MAX_PORCIONES) {
+                throw new IllegalArgumentException("La cantidad de porciones debe estar entre "
+                        + Torta.MIN_PORCIONES + " y " + Torta.MAX_PORCIONES + ".");
+            }
+            if (!estaEnLista(torta.getRelleno(), Torta.RELLENOS)) {
+                throw new IllegalArgumentException("Debe seleccionar un relleno válido.");
+            }
         } else if (pedido.getTipo().equals("Cupcake")) {
             Cupcake cupcake = (Cupcake) pedido;
-            st.setInt(posicion + 2, cupcake.getUnidades());
-            st.setString(posicion + 3, cupcake.getCobertura());
+            if (cupcake.getUnidades() < Cupcake.MIN_UNIDADES || cupcake.getUnidades() > Cupcake.MAX_UNIDADES) {
+                throw new IllegalArgumentException("La cantidad de unidades debe estar entre "
+                        + Cupcake.MIN_UNIDADES + " y " + Cupcake.MAX_UNIDADES + ".");
+            }
+            if (!estaEnLista(cupcake.getCobertura(), Cupcake.COBERTURAS)) {
+                throw new IllegalArgumentException("Debe seleccionar una cobertura válida.");
+            }
         }
     }
 
 
-    private String aFormatoBD(String fecha) {
-        String dia = fecha.substring(0, 2);
-        String mes = fecha.substring(3, 5);
-        String anio = fecha.substring(6, 10);
-        return anio + "-" + mes + "-" + dia;
+    private void validarFechaEntrega(String fecha) {
+        if (fecha == null || fecha.isBlank()) {
+            throw new IllegalArgumentException("Debe ingresar una fecha de entrega.");
+        }
+        if (!fechaValida(fecha)) {
+            throw new IllegalArgumentException("La fecha debe tener el formato dd-mm-aaaa y ser una fecha real. Ej: 20-12-2026");
+        }
+        if (fechaComoNumero(fecha) < hoyComoNumero()) {
+            throw new IllegalArgumentException("La fecha de entrega debe ser igual o posterior a hoy.");
+        }
     }
 
 
-    private String aFormatoApp(String fecha) {
-        String anio = fecha.substring(0, 4);
-        String mes = fecha.substring(5, 7);
-        String dia = fecha.substring(8, 10);
-        return dia + "-" + mes + "-" + anio;
+    private boolean fechaValida(String fecha) {
+        if (fecha.length() != 10 || fecha.charAt(2) != '-' || fecha.charAt(5) != '-') {
+            return false;
+        }
+        String textoDia = fecha.substring(0, 2);
+        String textoMes = fecha.substring(3, 5);
+        String textoAnio = fecha.substring(6, 10);
+        if (!sonDigitos(textoDia) || !sonDigitos(textoMes) || !sonDigitos(textoAnio)) {
+            return false;
+        }
+
+        int dia = Integer.parseInt(textoDia);
+        int mes = Integer.parseInt(textoMes);
+        int anio = Integer.parseInt(textoAnio);
+
+        if (mes < 1 || mes > 12) {
+            return false;
+        }
+        return dia >= 1 && dia <= diasDelMes(mes, anio);
+    }
+
+
+    private int diasDelMes(int mes, int anio) {
+        if (mes == 2) {
+            boolean bisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
+            if (bisiesto) {
+                return 29;
+            }
+            return 28;
+        }
+        if (mes == 4 || mes == 6 || mes == 9 || mes == 11) {
+            return 30;
+        }
+        return 31;
+    }
+
+
+    private int fechaComoNumero(String fecha) {
+        int dia = Integer.parseInt(fecha.substring(0, 2));
+        int mes = Integer.parseInt(fecha.substring(3, 5));
+        int anio = Integer.parseInt(fecha.substring(6, 10));
+        return anio * 10000 + mes * 100 + dia;
+    }
+
+    private int hoyComoNumero() {
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        return hoy.getYear() * 10000 + hoy.getMonthValue() * 100 + hoy.getDayOfMonth();
+    }
+
+
+    private boolean codigoValido(String codigo) {
+        return codigo != null
+                && codigo.length() == 8
+                && codigo.startsWith("PED-")
+                && sonDigitos(codigo.substring(4));
+    }
+
+
+    private boolean rutValido(String rut) {
+        if (rut == null) {
+            return false;
+        }
+        int guion = rut.indexOf("-");
+        if (guion == -1) {
+            return false;
+        }
+        String numero = rut.substring(0, guion);
+        String verificador = rut.substring(guion + 1);
+
+        if (numero.length() < 7 || numero.length() > 8 || !sonDigitos(numero)) {
+            return false;
+        }
+        return verificador.length() == 1
+                && (sonDigitos(verificador) || verificador.equalsIgnoreCase("K"));
+    }
+
+
+    private boolean sonDigitos(String texto) {
+        if (texto.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    private boolean estaEnLista(String valor, String[] opciones) {
+        if (valor == null) {
+            return false;
+        }
+        for (String opcion : opciones) {
+            if (opcion.equals(valor)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
